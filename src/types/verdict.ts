@@ -1,3 +1,6 @@
+// Contrat d'API partagé avec le serveur (voir docs/ARCHITECTURE.md).
+// Ne pas modifier sans l'accord des deux devs.
+
 export type Verdict = 'true' | 'opinion' | 'false';
 
 export const VERDICT_STYLE: Record<Verdict, { color: string; label: string }> = {
@@ -20,8 +23,13 @@ export type Claim = {
 };
 
 export type CheckResult = {
-  url: string;
+  source: 'audio';
+  transcript: string;
   overall: Verdict;
   claims: Claim[];
   checkedAt: string; // date ISO
+};
+
+export type CheckError = {
+  error: string;
 };

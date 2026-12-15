@@ -20,6 +20,12 @@ Le type de référence est dans `src/types/verdict.ts`. Ne crée pas d'autres co
 - On juge des **affirmations**, pas des personnes : pas de verdict sur le créateur de la vidéo.
 - Toutes les clés d'API (LLM, recherche web, transcription) restent **côté serveur**. Jamais dans le code de l'appli ni dans un fichier commité. Utiliser `.env` (ignoré par git).
 
+## Design (appli)
+- Moderne et épuré : mode sombre d'abord, coins très arrondis, beaucoup d'espace, animations douces.
+- La bulle flottante et le popup par-dessus TikTok sont en **liquid glass** : verre transparent flouté, fin liseré clair, léger reflet, ombre douce. La vidéo TikTok doit rester visible derrière.
+- Les seules couleurs fortes sont celles des verdicts (vert, gris, rouge) ; tout le reste est neutre.
+- Expérience : l'utilisateur ne quitte jamais TikTok. Un geste pour lancer, un popup pour le verdict.
+
 ## Architecture
 Voir `docs/ARCHITECTURE.md`. En résumé :
 - `src/` : appli Expo (React Native + TypeScript)

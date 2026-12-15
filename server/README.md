@@ -19,6 +19,21 @@ npm run test:check -- chemin/vers/audio.m4a
 npx tsc --noEmit                           # à faire passer avant chaque push
 ```
 
+## Rendre le serveur accessible depuis un téléphone (test)
+Le téléphone ne voit pas `localhost` de ton ordinateur : on ouvre un tunnel gratuit Cloudflare
+(sans compte, l'adresse change à chaque lancement, à réserver aux tests).
+
+1. Installer `cloudflared` une fois :
+   - Mac avec Homebrew : `brew install cloudflared`
+   - Sinon : télécharge le binaire sur https://github.com/cloudflare/cloudflared/releases
+2. Terminal 1 : `npm run dev`
+3. Terminal 2 : `npm run tunnel`. Une adresse `https://xxxx.trycloudflare.com` s'affiche.
+4. Vérifie dans le navigateur du téléphone : `https://xxxx.trycloudflare.com/health` → `{"ok":true}`
+5. Dans l'appli (fichier `.env` à la racine du projet) : `EXPO_PUBLIC_API_URL=https://xxxx.trycloudflare.com`,
+   puis relance `npx expo start`.
+
+Plus tard, pour une adresse fixe : hébergement simple (Railway, Render ou Fly.io), à décider ensemble car payant au-delà des offres gratuites.
+
 ## Routes
 - `GET /health` → `{ "ok": true }`
 - `POST /check` (`multipart/form-data`) : `audio` (.m4a `audio/mp4` ou .wav `audio/wav`, 90 s et 25 Mo max), `lang` optionnel (`fr` par défaut)
@@ -32,4 +47,4 @@ npx tsc --noEmit                           # à faire passer avant chaque push
 3. [ ] Extraction des affirmations
 4. [ ] Vérification avec sources
 5. [ ] Cache + limites
-6. [ ] Accessible depuis un téléphone
+6. [~] Accessible depuis un téléphone (tunnel de test documenté ; hébergement à décider)
